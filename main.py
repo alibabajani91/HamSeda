@@ -15,6 +15,13 @@ CREATE TABLE IF NOT EXISTS users(
             username TEXT UNIQUE,
             password TEXT)
 """)
+cur.execute("""
+CREATE TABLE IF NOT EXISTS messages(
+            id INTEGER PRIMARY KEY,
+            message TEXT,
+            date TEXT,
+            sender TEXT)
+""")
 
 @app.route("/")
 def home():
