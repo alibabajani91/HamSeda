@@ -23,3 +23,18 @@
     margin-top: 5px;
     margin-bottom: 5px;
 }
+.textarea{
+    display: block;
+    margin: 0 auto;
+    width: 500px;
+    height: 250px;
+}
+.send-button{
+    display: block;
+    margin: 0 auto;
+    margin-top: 10px;
+    background: #6bffb5;
+    border: 0;
+    border-radius: 5px;
+    padding: 7px;
+}

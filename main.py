@@ -1,11 +1,12 @@
 import sqlite3
+import datetime
 import app_config
 from flask import *
 
 
 app = Flask(__name__)
 app.secret_key = app_config.secret_key
-
+date = datetime.datetime.now().strftime("%c")
 
 conn = sqlite3.connect("database.db",check_same_thread=False)
 cur = conn.cursor()
@@ -73,7 +74,17 @@ def sign_up():
     else:
         return render_template("sign_up.html") 
 
+@app.route("/send_message", methods=["post","get"])
 def send_message():
     """people can send message here"""
+    conn = sqlite3.connect("database.db",check_same_thread=False)
+    cur = conn.cursor()
+    if request.method == "POST" and "message" in request.form:
+        cur.execute("INSERT INTO messages(message,date,sender) VALUES(?,?,?)",(request.form["message"],date,session.get("username")))
+        conn.commit()
+        return render_template("send_message.html",msg="sent!")
+    else:
+        return render_template("send_message.html")
+        
 
 app.run(debug=True)
