@@ -23,9 +23,13 @@
         {% if session.get('username') %}
             <h4 class="welcome">welcome, {{ session.get('username') }}</h4>
         {% endif %}
+        {% if session.get('username') %}
         <form action="" method="post">
             <textarea name="message" class="textarea"></textarea>
             <input type="submit" value="send!" class="send-button">
         </form>
+        {% else %}
+        <h3 class="message">at first, you must be logged in!</h3>
+        {% endif %}
     </body>
 </html>
