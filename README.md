@@ -10,3 +10,4 @@ it has been written with python,flask,html and css
 - [ ] make font.css file
 - [x] there's a mistake about button's links. fix it.
 - [ ] save the passwords with hashing
+- [ ] a bug with very-very long texts
