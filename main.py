@@ -27,7 +27,10 @@ CREATE TABLE IF NOT EXISTS messages(
 @app.route("/")
 def home():
     """home page of site"""
-    return render_template("home.html")
+    conn = sqlite3.connect("database.db",check_same_thread=False)
+    cur = conn.cursor()
+    messages = cur.execute("""SELECT * FROM messages ORDER BY id DESC""").fetchall()
+    return render_template("home.html", messages=messages)
 
 @app.route("/login", methods=["post","get"])
 def login():

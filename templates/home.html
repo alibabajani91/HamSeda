@@ -23,5 +23,14 @@
         {% if session.get('username') %}
             <h4 class="welcome">welcome, {{ session.get('username') }}</h4>
         {% endif %}
+        {% for message in messages %}
+            <div class="message-container">
+                <p>{{ message[3] }} : {{ message[1] }}<br>
+                {{ message[2] }}</p>
+
+                <small>#{{ message[0] }}</small>
+                <hr>
+            </div>
+        {% endfor %}
     </body>
 </html>
