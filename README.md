@@ -6,8 +6,8 @@ it has been written with python,flask,html and css
 
 
 - [x] make the **login** and **logout** conditional
-- [ ] add some styles
-- [ ] make font.css file
+- [x] add some styles
+- [x] make font.css file
 - [x] there's a mistake about button's links. fix it.
 - [ ] save the passwords with hashing
-- [ ] a bug with very-very long texts
+- [x] a bug with very-very long texts
